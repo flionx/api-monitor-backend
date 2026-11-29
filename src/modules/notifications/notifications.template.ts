@@ -8,10 +8,11 @@ export interface MonitorCheck {
     consecutiveFailures: number;
 }
 
-export const DEFAULT_DOWN_TEMPLATE = `🔴 {{monitor.name}} is {{status}}\n{{monitor.url}}\nReason: {{error}}\nStatus code: {{statusCode}}\nFailed checks in a row: {{failures}}`;
-export const DEFAULT_UP_TEMPLATE = `🟢 {{monitor.name}} is {{status}}\n{{monitor.url}}\nResponse time: {{responseTimeMs}}ms`;
+export const DEFAULT_DOWN_TEMPLATE = `{{statusEmoji}} {{monitor.name}} is {{status}}\n{{monitor.url}}\nReason: {{error}}\nStatus code: {{statusCode}}\nFailed checks in a row: {{failures}}`;
+export const DEFAULT_UP_TEMPLATE = `{{statusEmoji}} {{monitor.name}} is {{status}}\n{{monitor.url}}\nResponse time: {{responseTimeMs}}ms`;
 
 export const TEMPLATE_VARIABLES = [
+    "statusEmoji",
     "monitor.name",
     "monitor.url",
     "status",
@@ -24,6 +25,7 @@ export const TEMPLATE_VARIABLES = [
 
 function buildVariables(check: MonitorCheck): Record<string, string> {
     return {
+        statusEmoji: check.isUp ? "🟢" : "🔴",
         "monitor.name": check.monitor.name,
         "monitor.url": check.monitor.url,
         status: check.isUp ? "UP" : "DOWN",
